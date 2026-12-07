@@ -7,6 +7,8 @@
 
 ## Prerequisites
 
+- Git, Docker components, Terraform 1.11 or later, AWS CLI v2, kubectl, Helm 3 and jq
+
 ## Rehearsal on the AWS Emulator
 
 ## Deploy
