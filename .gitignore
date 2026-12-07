@@ -1,0 +1,52 @@
+# Terraform working directories
+**/.terraform/*
+.terraform-emulator/
+
+# Terraform state and plan files
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.plan
+
+# Local-only emulator backend override and state
+terraform/emulator_override.tf
+terraform/emulator.tfstate
+terraform/emulator.tfstate.*
+
+# Terraform crash logs
+crash.log
+crash.*.log
+
+# Sensitive local variable files and credentials
+*.tfvars
+*.tfvars.json
+!terraform/emulator.tfvars
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+
+# AWS credentials and local configuration
+.aws/
+
+# CLI-generated temporary input files
+bedrock-budget.json
+bedrock-notification.json
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+
+# Dependency and build outputs
+node_modules/
+dist/
+build/
+coverage/
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
