@@ -1,5 +1,4 @@
 ## Architecture
-![Architecture View](architecture.png)
 
 <p align="center">
   <img src="architecture.png" alt="Architecture View" width="500" />
