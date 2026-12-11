@@ -1,7 +1,7 @@
 
-# =======================================================================
+# ================================================================================
 # EKS CLUSTER IAM ROLE - Control plane manages AWS resources required by cluster
-# =======================================================================
+# ================================================================================
 
 resource "aws_iam_role" "eks_cluster" {
   name = "${var.project_name}-eks-cluster-role"
@@ -27,9 +27,9 @@ resource "aws_iam_role_policy_attachment" "eks_cluster" {
   policy_arn = "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy"
 }
 
-# ================================================================================
+# =============================================================================================================
 # EKS WORKER NODE IAM ROLE - Worker nodes comms with EKS, network config and pull container images
-# ================================================================================
+# =============================================================================================================
 
 resource "aws_iam_role" "eks_nodes" {
   name = "${var.project_name}-eks-node-role"
@@ -65,9 +65,9 @@ resource "aws_iam_role_policy_attachment" "eks_nodes_ecr" {
   policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPullOnly"
 }
 
-# ==============================================================================
+# ========================================================================================
 # LOAD BALANCER CONTROLLER IAM POLICY - Permissions to create and manage load balancers
-# ==============================================================================
+# ========================================================================================
 
 resource "aws_iam_policy" "bedrock_lbc" {
   name        = "${var.project_name}-lbc-policy"
@@ -76,9 +76,9 @@ resource "aws_iam_policy" "bedrock_lbc" {
   policy = file("${path.module}/iam_policy.json")
 }
 
-# ============================================================================
+# ======================================================================================
 # LBC IAM ROLE EKS POD IDENTITY - Allows controller K8s service acct to assume IAM role
-# ============================================================================
+# ======================================================================================
 
 resource "aws_iam_role" "bedrock_lbc" {
   name = "${var.project_prefix}-lbc"
