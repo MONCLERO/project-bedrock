@@ -1,0 +1,281 @@
+
+name: Application CI/CD
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/**'
+      - 'helm/**'
+      - 'helm-chart/**'
+      - 'k8s/**'
+      - '.github/workflows/deploy.yml'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  AWS_REGION: us-east-1
+  TF_IN_AUTOMATION: "true"
+  TF_VAR_use_emulator: "false"
+  TF_VAR_aws_region: us-east-1
+
+jobs:
+
+  # ================================================
+  # JOB 1: PREPARE DEPLOYMENT CONFIGURATION
+  # ================================================
+
+  prepare:
+    name: Prepare Deployment
+    runs-on: ubuntu-latest
+
+    if: github.ref == 'refs/heads/main'
+
+    permissions:
+      contents: read
+      id-token: write
+
+    outputs:
+      ecr_repository_prefix: ${{ steps.outputs.outputs.ecr_repository_prefix }}
+      cluster_name: ${{ steps.outputs.outputs.cluster_name }}
+      redis_secret_name: ${{ steps.outputs.outputs.redis_secret_name }}
+      aws_region: ${{ steps.outputs.outputs.aws_region }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.16.6
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Initialise Terraform
+        run: terraform -chdir=terraform init -input=false -no-color
+
+      - name: Read Terraform outputs
+        id: outputs
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          echo "ecr_repository_prefix=$(terraform -chdir=terraform output -raw ecr_repository_prefix)" >> "$GITHUB_OUTPUT"
+          echo "cluster_name=$(terraform -chdir=terraform output -raw cluster_name)" >> "$GITHUB_OUTPUT"
+          echo "redis_secret_name=$(terraform -chdir=terraform output -raw redis_secret_name)" >> "$GITHUB_OUTPUT"
+          echo "aws_region=$(terraform -chdir=terraform output -raw region)" >> "$GITHUB_OUTPUT"
+
+
+  # ================================================
+  # JOB 2: BUILD AND PUSH ALL 11 IMAGES
+  # ================================================
+
+  build:
+    name: Build ${{ matrix.service }}
+    runs-on: ubuntu-latest
+    needs: prepare
+
+    if: github.ref == 'refs/heads/main'
+
+    permissions:
+      contents: read
+      id-token: write
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - service: adservice
+            context: src/adservice
+
+          - service: cartservice
+            context: src/cartservice/src
+
+          - service: checkoutservice
+            context: src/checkoutservice
+
+          - service: currencyservice
+            context: src/currencyservice
+
+          - service: emailservice
+            context: src/emailservice
+
+          - service: frontend
+            context: src/frontend
+
+          - service: loadgenerator
+            context: src/loadgenerator
+
+          - service: paymentservice
+            context: src/paymentservice
+
+          - service: productcatalogservice
+            context: src/productcatalogservice
+
+          - service: recommendationservice
+            context: src/recommendationservice
+
+          - service: shippingservice
+            context: src/shippingservice
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ needs.prepare.outputs.aws_region }}
+
+      - name: Login to Amazon ECR
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and push image
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context }}
+          platforms: linux/amd64
+          push: true
+          tags: ${{ needs.prepare.outputs.ecr_repository_prefix }}/${{ matrix.service }}:${{ github.sha }}
+
+
+  # ================================================
+  # JOB 3: DEPLOY APPLICATION TO EKS
+  # ================================================
+
+  deploy:
+    name: Deploy Online Boutique
+    runs-on: ubuntu-latest
+    needs:
+      - prepare
+      - build
+
+    if: github.ref == 'refs/heads/main'
+
+    permissions:
+      contents: read
+      id-token: write
+
+    env:
+      PREFIX: ${{ needs.prepare.outputs.ecr_repository_prefix }}
+      TAG: ${{ github.sha }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.16.6
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ needs.prepare.outputs.aws_region }}
+
+      - name: Initialise Terraform
+        run: terraform -chdir=terraform init -input=false -no-color
+
+      - name: Configure kubectl
+        run: |
+          aws eks update-kubeconfig \
+            --name "${{ needs.prepare.outputs.cluster_name }}" \
+            --region "${{ needs.prepare.outputs.aws_region }}"
+
+      - name: Setup Helm
+        uses: azure/setup-helm@v4
+        with:
+          version: v3.17.3
+
+      - name: Read Redis connection string
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          REDIS=$(aws secretsmanager get-secret-value \
+            --secret-id "${{ needs.prepare.outputs.redis_secret_name }}" \
+            --query SecretString \
+            --output text)
+
+          echo "::add-mask::$REDIS"
+          echo "REDIS=$REDIS" >> "$GITHUB_ENV"
+
+      - name: Deploy Online Boutique with Helm
+        run: |
+          helm upgrade --install onlineboutique ./helm-chart \
+            -n online-boutique --create-namespace \
+            -f helm/values-eks.yaml \
+            --set images.repository="$PREFIX" \
+            --set images.tag="$TAG" \
+            --set cartDatabase.connectionString="$REDIS" \
+            --wait --timeout 10m
+
+      - name: Apply Kubernetes Ingress
+        run: kubectl apply -f k8s/ingress.yaml
+
+      # ============================================
+      # FINAL DEPLOYMENT HEALTH CHECK
+      # ============================================
+
+      - name: Verify application through ALB
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          echo "Waiting for ALB hostname..."
+
+          ALB=""
+
+          for attempt in {1..30}; do
+            ALB=$(kubectl get ingress boutique-ingress \
+              -n online-boutique \
+              -o jsonpath='{.status.loadBalancer.ingress[0].hostname}' \
+              2>/dev/null || true)
+
+            if [[ -n "$ALB" ]]; then
+              break
+            fi
+
+            echo "ALB not ready. Attempt $attempt/30"
+            sleep 10
+          done
+
+          if [[ -z "$ALB" ]]; then
+            echo "ERROR: ALB hostname was not assigned."
+            exit 1
+          fi
+
+          echo "ALB hostname: $ALB"
+          echo "Checking application health..."
+
+          for attempt in {1..30}; do
+            STATUS=$(curl -sS -o /dev/null \
+              -w '%{http_code}' \
+              "http://${ALB}/_healthz" || true)
+
+            if [[ "$STATUS" == "200" ]]; then
+              echo "SUCCESS: Application returned HTTP 200."
+              exit 0
+            fi
+
+            echo "Health check returned $STATUS. Attempt $attempt/30"
+            sleep 10
+          done
+
+          echo "ERROR: Application did not return HTTP 200."
+          exit 1
