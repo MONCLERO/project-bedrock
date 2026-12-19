@@ -6,6 +6,7 @@
 *.tfstate
 *.tfstate.*
 *.tfplan
+tfplan
 *.plan
 
 # Local-only emulator backend override and state
