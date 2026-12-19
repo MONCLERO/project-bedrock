@@ -1,0 +1,44 @@
+# Visualisation and Dashboards
+
+grafana:
+  enabled: true
+  defaultDashboardsEnabled: true
+
+  livenessProbe:
+    initialDelaySeconds: 120
+
+  resources:
+    limits:
+      memory: 512Mi
+
+  sidecar:
+    dashboards:
+      enabled: true
+
+# Metrics collection and Storage
+
+prometheus:
+  enabled: true
+
+  prometheusSpec:
+    retention: 7d
+
+    ruleSelectorNilUsesHelmValues: true
+    ruleNamespaceSelectorNilUsesHelmValues: true
+
+# Alert grouping and Notification routing
+
+alertmanager:
+  enabled: true
+
+  alertmanagerSpec:
+    useExistingSecret: true
+    configSecret: project-bedrock-alertmanager-config
+    secrets:
+      - project-bedrock-ses    
+
+# Preconfigured K8s monitoring and alert rules
+
+defaultRules:
+  create: true
+  

@@ -26,6 +26,7 @@ crash.*.log
 .env
 .env.*
 !.env.example
+monitoring/alertmanager.yml
 
 # AWS credentials and local configuration
 .aws/

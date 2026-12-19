@@ -1,0 +1,123 @@
+
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+
+metadata:
+  name: online-boutique-alerts
+  namespace: monitoring
+  labels:
+    release: kps
+
+spec:
+  groups:
+    - name: online-boutique.health
+      rules:
+
+        # Detect containers stuck in CrashLoopBackOff
+        - alert: BoutiquePodCrashLooping
+          expr: |
+            max_over_time(
+              kube_pod_container_status_waiting_reason{
+                namespace="online-boutique",
+                reason="CrashLoopBackOff"
+              }[5m]
+            ) >= 1
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Online Boutique pod is crash looping"
+            description: "A container in pod {{ $labels.pod }} is repeatedly failing."
+
+        # Detect unavailable application replicas
+        - alert: BoutiqueDeploymentUnavailable
+          expr: |
+            kube_deployment_spec_replicas{
+              namespace="online-boutique"
+            }
+            >
+            kube_deployment_status_replicas_available{
+              namespace="online-boutique"
+            }
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Online Boutique deployment has unavailable replicas"
+            description: "Deployment {{ $labels.deployment }} has fewer available replicas than desired."
+
+    - name: online-boutique.resources
+      rules:
+
+        # Detect high CPU usage relative to requests
+        - alert: BoutiqueHighCPUUsage
+          expr: |
+            sum by (namespace, pod, container) (
+              rate(container_cpu_usage_seconds_total{
+                namespace="online-boutique",
+                container!="",
+                image!=""
+              }[5m])
+            )
+            /
+            on (namespace, pod, container)
+            (
+              kube_pod_container_resource_requests{
+                namespace="online-boutique",
+                resource="cpu",
+                unit="core"
+              } > 0
+            )
+            > 0.9
+          labels:
+            severity: warning
+          annotations:
+            summary: "High CPU usage in Online Boutique"
+            description: "Container {{ $labels.container }} in pod {{ $labels.pod }} is using over 90% of its requested CPU."
+
+        # Detect high memory usage relative to limits
+        - alert: BoutiqueHighMemoryUsage
+          expr: |
+            container_memory_working_set_bytes{
+              namespace="online-boutique",
+              container!="",
+              image!=""
+            }
+            /
+            on (namespace, pod, container)
+            (
+              kube_pod_container_resource_limits{
+                namespace="online-boutique",
+                resource="memory",
+                unit="byte"
+              } > 0
+            )
+            > 0.9
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: "High memory usage in Online Boutique"
+            description: "Container {{ $labels.container }} in pod {{ $labels.pod }} is using over 90% of its memory limit."
+
+    - name: online-boutique.availability
+      rules:
+        - alert: BoutiqueFrontendUnavailable
+          expr: |
+            absent(
+              kube_deployment_status_replicas_available{
+                namespace="online-boutique",
+                deployment="frontend"
+              }
+            )
+            or
+            kube_deployment_status_replicas_available{
+              namespace="online-boutique",
+              deployment="frontend"
+            } < 1
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Online Boutique frontend is unavailable"
+            description: "The frontend deployment has no available replicas or its availability metric is missing."
