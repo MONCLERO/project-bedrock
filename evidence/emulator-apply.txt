@@ -1,0 +1,245 @@
+data.aws_caller_identity.current: Reading...
+aws_ecr_repository.services["emailservice"]: Refreshing state... [id=project-bedrock/emailservice]
+aws_iam_role.bedrock_lbc: Refreshing state... [id=bedrock-lbc]
+aws_ecr_repository.services["recommendationservice"]: Refreshing state... [id=project-bedrock/recommendationservice]
+aws_iam_role.eks_cluster: Refreshing state... [id=project-bedrock-eks-cluster-role]
+aws_eip.nat: Refreshing state... [id=eipalloc-0000000000000008b]
+aws_iam_role.eks_nodes: Refreshing state... [id=project-bedrock-eks-node-role]
+aws_iam_openid_connect_provider.github: Refreshing state... [id=arn:aws:iam::000000000000:oidc-provider/token.actions.githubusercontent.com]
+aws_secretsmanager_secret.cart_redis: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:000000000000:secret:project-bedrock/cart-redis-LsNXQN]
+aws_iam_policy.bedrock_lbc: Refreshing state... [id=arn:aws:iam::000000000000:policy/project-bedrock-lbc-policy]
+data.aws_caller_identity.current: Read complete after 0s [id=000000000000]
+aws_ecr_repository.services["shippingservice"]: Refreshing state... [id=project-bedrock/shippingservice]
+aws_ecr_repository.services["cartservice"]: Refreshing state... [id=project-bedrock/cartservice]
+aws_ecr_repository.services["loadgenerator"]: Refreshing state... [id=project-bedrock/loadgenerator]
+aws_ecr_repository.services["adservice"]: Refreshing state... [id=project-bedrock/adservice]
+aws_ecr_repository.services["frontend"]: Refreshing state... [id=project-bedrock/frontend]
+aws_ecr_repository.services["currencyservice"]: Refreshing state... [id=project-bedrock/currencyservice]
+aws_ecr_repository.services["checkoutservice"]: Refreshing state... [id=project-bedrock/checkoutservice]
+aws_ecr_repository.services["productcatalogservice"]: Refreshing state... [id=project-bedrock/productcatalogservice]
+aws_ecr_repository.services["paymentservice"]: Refreshing state... [id=project-bedrock/paymentservice]
+aws_vpc.main: Refreshing state... [id=vpc-00000000000000083]
+aws_iam_role.github_actions: Refreshing state... [id=bedrock-github-actions]
+aws_iam_role_policy_attachment.eks_cluster: Refreshing state... [id=project-bedrock-eks-cluster-role/arn:aws:iam::aws:policy/AmazonEKSClusterPolicy]
+aws_iam_role_policy_attachment.bedrock_lbc: Refreshing state... [id=bedrock-lbc/arn:aws:iam::000000000000:policy/project-bedrock-lbc-policy]
+aws_iam_role_policy_attachment.eks_nodes_ecr: Refreshing state... [id=project-bedrock-eks-node-role/arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPullOnly]
+aws_iam_role_policy_attachment.eks_nodes_worker: Refreshing state... [id=project-bedrock-eks-node-role/arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy]
+aws_iam_role_policy_attachment.eks_nodes_cni: Refreshing state... [id=project-bedrock-eks-node-role/arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy]
+aws_ecr_lifecycle_policy.services["cartservice"]: Refreshing state... [id=project-bedrock/cartservice]
+aws_ecr_lifecycle_policy.services["loadgenerator"]: Refreshing state... [id=project-bedrock/loadgenerator]
+aws_ecr_lifecycle_policy.services["checkoutservice"]: Refreshing state... [id=project-bedrock/checkoutservice]
+aws_ecr_lifecycle_policy.services["frontend"]: Refreshing state... [id=project-bedrock/frontend]
+aws_ecr_lifecycle_policy.services["currencyservice"]: Refreshing state... [id=project-bedrock/currencyservice]
+aws_ecr_lifecycle_policy.services["recommendationservice"]: Refreshing state... [id=project-bedrock/recommendationservice]
+aws_ecr_lifecycle_policy.services["shippingservice"]: Refreshing state... [id=project-bedrock/shippingservice]
+aws_ecr_lifecycle_policy.services["paymentservice"]: Refreshing state... [id=project-bedrock/paymentservice]
+aws_ecr_lifecycle_policy.services["emailservice"]: Refreshing state... [id=project-bedrock/emailservice]
+aws_ecr_lifecycle_policy.services["adservice"]: Refreshing state... [id=project-bedrock/adservice]
+aws_ecr_lifecycle_policy.services["productcatalogservice"]: Refreshing state... [id=project-bedrock/productcatalogservice]
+aws_iam_role_policy_attachment.github_actions_admin: Refreshing state... [id=bedrock-github-actions/arn:aws:iam::aws:policy/AdministratorAccess]
+aws_internet_gateway.main: Refreshing state... [id=igw-00000000000000095]
+aws_subnet.private[0]: Refreshing state... [id=subnet-00000000000000091]
+aws_security_group.bedrock_cache: Refreshing state... [id=sg-0000000000000008d]
+aws_subnet.private[1]: Refreshing state... [id=subnet-00000000000000093]
+aws_route_table.public: Refreshing state... [id=rtb-00000000000000096]
+aws_elasticache_subnet_group.bedrock_cache: Refreshing state... [id=bedrock-cache-subnets]
+aws_eks_cluster.main: Refreshing state... [id=project-bedrock-cluster]
+aws_elasticache_cluster.bedrock_cart: Refreshing state... [id=bedrock-cart-redis]
+aws_eks_addon.coredns: Refreshing state... [id=project-bedrock-cluster:coredns]
+aws_eks_addon.vpc_cni: Refreshing state... [id=project-bedrock-cluster:vpc-cni]
+aws_eks_addon.kube_proxy: Refreshing state... [id=project-bedrock-cluster:kube-proxy]
+aws_eks_addon.pod_identity_agent: Refreshing state... [id=project-bedrock-cluster:eks-pod-identity-agent]
+aws_eks_node_group.main: Refreshing state... [id=project-bedrock-cluster:bedrock-nodes]
+aws_secretsmanager_secret_version.cart_redis: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:000000000000:secret:project-bedrock/cart-redis-LsNXQN|terraform-JKzi78smmmiQLGOnEjjdrzLcYf]
+aws_eks_pod_identity_association.lbc: Refreshing state... [id=a-58vuafeghl38zhsy3]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # aws_nat_gateway.main will be created
+  + resource "aws_nat_gateway" "main" {
+      + allocation_id                      = "eipalloc-0000000000000008b"
+      + association_id                     = (known after apply)
+      + auto_provision_zones               = (known after apply)
+      + auto_scaling_ips                   = (known after apply)
+      + availability_mode                  = (known after apply)
+      + connectivity_type                  = "public"
+      + id                                 = (known after apply)
+      + network_interface_id               = (known after apply)
+      + private_ip                         = (known after apply)
+      + public_ip                          = (known after apply)
+      + region                             = "us-east-1"
+      + regional_nat_gateway_address       = (known after apply)
+      + regional_nat_gateway_auto_mode     = (known after apply)
+      + route_table_id                     = (known after apply)
+      + secondary_allocation_ids           = (known after apply)
+      + secondary_private_ip_address_count = (known after apply)
+      + secondary_private_ip_addresses     = (known after apply)
+      + subnet_id                          = (known after apply)
+      + tags                               = {
+          + "Name" = "project-bedrock-nat"
+        }
+      + tags_all                           = {
+          + "Name"    = "project-bedrock-nat"
+          + "Project" = "barakat-2026-capstone"
+        }
+      + vpc_id                             = (known after apply)
+    }
+
+  # aws_route_table.private will be created
+  + resource "aws_route_table" "private" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "us-east-1"
+      + route            = [
+          + {
+              + cidr_block                 = "0.0.0.0/0"
+              + nat_gateway_id             = (known after apply)
+                # (12 unchanged attributes hidden)
+            },
+        ]
+      + tags             = {
+          + "Name" = "project-bedrock-private-rt"
+        }
+      + tags_all         = {
+          + "Name"    = "project-bedrock-private-rt"
+          + "Project" = "barakat-2026-capstone"
+        }
+      + vpc_id           = "vpc-00000000000000083"
+    }
+
+  # aws_route_table_association.private[0] will be created
+  + resource "aws_route_table_association" "private" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = "subnet-00000000000000091"
+    }
+
+  # aws_route_table_association.private[1] will be created
+  + resource "aws_route_table_association" "private" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = "subnet-00000000000000093"
+    }
+
+  # aws_route_table_association.public[0] will be created
+  + resource "aws_route_table_association" "public" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = "rtb-00000000000000096"
+      + subnet_id      = (known after apply)
+    }
+
+  # aws_route_table_association.public[1] will be created
+  + resource "aws_route_table_association" "public" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = "rtb-00000000000000096"
+      + subnet_id      = (known after apply)
+    }
+
+  # aws_subnet.public[0] will be created
+  + resource "aws_subnet" "public" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.1.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = true
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Name"                   = "project-bedrock-public-1"
+          + "Tier"                   = "Public"
+          + "kubernetes.io/role/elb" = "1"
+        }
+      + tags_all                                       = {
+          + "Name"                   = "project-bedrock-public-1"
+          + "Project"                = "barakat-2026-capstone"
+          + "Tier"                   = "Public"
+          + "kubernetes.io/role/elb" = "1"
+        }
+      + vpc_id                                         = "vpc-00000000000000083"
+    }
+
+  # aws_subnet.public[1] will be created
+  + resource "aws_subnet" "public" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.2.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = true
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Name"                   = "project-bedrock-public-2"
+          + "Tier"                   = "Public"
+          + "kubernetes.io/role/elb" = "1"
+        }
+      + tags_all                                       = {
+          + "Name"                   = "project-bedrock-public-2"
+          + "Project"                = "barakat-2026-capstone"
+          + "Tier"                   = "Public"
+          + "kubernetes.io/role/elb" = "1"
+        }
+      + vpc_id                                         = "vpc-00000000000000083"
+    }
+
+Plan: 8 to add, 0 to change, 0 to destroy.
+aws_subnet.public[1]: Creating...
+aws_subnet.public[0]: Creating...
+aws_subnet.public[0]: Still creating... [00m10s elapsed]
+aws_subnet.public[1]: Still creating... [00m10s elapsed]
+aws_subnet.public[1]: Creation complete after 10s [id=subnet-000000000000000aa]
+aws_subnet.public[0]: Creation complete after 10s [id=subnet-000000000000000a8]
+aws_route_table_association.public[0]: Creating...
+aws_route_table_association.public[1]: Creating...
+aws_nat_gateway.main: Creating...
+aws_route_table_association.public[1]: Creation complete after 0s [id=rtbassoc-000000000000000ac]
+aws_route_table_association.public[0]: Creation complete after 0s [id=rtbassoc-000000000000000ad]
+aws_nat_gateway.main: Creation complete after 1s [id=nat-000000000000000af]
+aws_route_table.private: Creating...
+aws_route_table.private: Creation complete after 0s [id=rtb-000000000000000b1]
+aws_route_table_association.private[0]: Creating...
+aws_route_table_association.private[1]: Creating...
+aws_route_table_association.private[1]: Creation complete after 0s [id=rtbassoc-000000000000000b3]
+aws_route_table_association.private[0]: Creation complete after 0s [id=rtbassoc-000000000000000b2]
+
+Apply complete! Resources: 8 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+cluster_endpoint = "https://127.0.0.1:43713"
+cluster_name = "project-bedrock-cluster"
+ecr_repository_prefix = "000000000000.dkr.ecr.us-east-1.amazonaws.com/project-bedrock"
+github_actions_role_arn = "arn:aws:iam::000000000000:role/bedrock-github-actions"
+redis_endpoint = "127.0.169.7"
+redis_secret_name = "project-bedrock/cart-redis"
+region = "us-east-1"
+vpc_id = "vpc-00000000000000083"
