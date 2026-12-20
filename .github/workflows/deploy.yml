@@ -245,6 +245,7 @@ jobs:
             --set vpcId="$(terraform -chdir=terraform output -raw vpc_id)" \
             --set serviceAccount.create=false \
             --set serviceAccount.name=aws-load-balancer-controller \
+            --set keepTLSSecret=true
             --wait \
             --timeout 5m
 
