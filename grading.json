@@ -2,7 +2,7 @@
   "cluster_endpoint": {
     "sensitive": false,
     "type": "string",
-    "value": "https://7D3BFBC299954EF0CADB585AF122725D.gr7.us-east-1.eks.amazonaws.com"
+    "value": "https://A4FD1779FF4CE80C11989C15C02004DE.gr7.us-east-1.eks.amazonaws.com"
   },
   "cluster_name": {
     "sensitive": false,
@@ -37,6 +37,6 @@
   "vpc_id": {
     "sensitive": false,
     "type": "string",
-    "value": "vpc-00efc7943769fcfb1"
+    "value": "vpc-0703f2449d17ef10e"
   }
 }
