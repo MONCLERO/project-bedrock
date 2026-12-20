@@ -152,7 +152,7 @@ resource "aws_iam_role" "github_actions" {
         }
 
         StringLike = {
-          "token.actions.githubusercontent.com:sub" = "repo:MONCLERO@155322935/project-bedrock@1487208793:ref:refs/heads/main"
+          "token.actions.githubusercontent.com:sub" = ""token.actions.githubusercontent.com:sub": "repo:MONCLERO/project-bedrock:*""
         }
       }
     }]
