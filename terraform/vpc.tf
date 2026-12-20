@@ -13,16 +13,6 @@ resource "aws_vpc" "main" {
   }
 }
 
-# ---------------------------------------------
-# # -------------------
-# # AVAILABILITY ZONES
-# # -------------------
-
-# data "aws_availability_zones" "available" {
-#     state = "available"
-# }
-# ---------------------------------------------
-
 # ---------------
 # PUBLIC SUBNETS 
 # ---------------
