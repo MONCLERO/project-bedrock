@@ -29,7 +29,7 @@ prometheus:
 # Alert grouping and Notification routing
 
 alertmanager:
-  enabled: true
+  enabled: false
 
   alertmanagerSpec:
     useExistingSecret: true
