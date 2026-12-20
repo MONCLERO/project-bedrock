@@ -243,7 +243,7 @@ jobs:
             --set clusterName="${{ needs.prepare.outputs.cluster_name }}" \
             --set region="${{ needs.prepare.outputs.aws_region }}" \
             --set vpcId="$(terraform -chdir=terraform output -raw vpc_id)" \
-            --set serviceAccount.create=false \
+            --set serviceAccount.create=true \
             --set serviceAccount.name=aws-load-balancer-controller \
             --set keepTLSSecret=true \
             --wait \
