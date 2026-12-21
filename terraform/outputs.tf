@@ -41,3 +41,8 @@ output "github_actions_role_arn" {
   description = "IAM role assumed by GitHub Actions through OIDC"
   value       = aws_iam_role.github_actions.arn
 }
+
+output "project_name" {
+  description = "Name of the Project Bedrock deployment"
+  value       = var.project_name
+}
